@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI at Work — The Complete Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F3;
+    --warm-white: #FFFFFF;
+    --ink: #1A1A18;
+    --ink-soft: #4A4A44;
+    --ink-muted: #8A8A82;
+    --accent: #D4570C;
+    --accent-light: #FAEEE6;
+    --accent-mid: #F0934A;
+    --teal: #0D7F6B;
+    --teal-light: #E3F5F1;
+    --gold: #B8860B;
+    --gold-light: #FDF7E4;
+    --red: #C0392B;
+    --red-light: #FDECEC;
+    --blue: #1A5A8A;
+    --blue-light: #EAF2FB;
+    --purple: #6B3FA0;
+    --purple-light: #F3EDFC;
+    --border: rgba(26,26,24,0.1);
+    --border-strong: rgba(26,26,24,0.2);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: #0E1410;
+    color: #FAF8F3;
+    padding: 4.5rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.09;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -70px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.11;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6DD5B8;
+    background: rgba(13,127,107,0.18);
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 1.6rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    position: relative;
+  }
+  .hero h1 .h-orange { color: var(--accent-mid); }
+  .hero h1 .h-green  { color: #6DD5B8; }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(250,248,243,0.62);
+    max-width: 580px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .hero-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-part {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(250,248,243,0.7);
+    background: rgba(250,248,243,0.08);
+    border: 1px solid rgba(250,248,243,0.16);
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+  .hero-part .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-orange { background: var(--accent-mid); }
+  .dot-green  { background: #6DD5B8; }
+  .dot-purple { background: #C39BF5; }
+
+  /* ─── PAGE LAYOUT ─── */
+  .page-wrap {
+    display: flex;
+    align-items: flex-start;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    gap: 2.5rem;
+  }
+  .main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 3rem 0 5rem;
+  }
+
+  /* ─── STICKY NAV ─── */
+  .index-nav {
+    width: 220px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 1.5rem;
+    padding: 1.25rem 0;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+  .index-nav-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0 1rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+  .nav-section-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0.9rem 1rem 0.25rem;
+  }
+  .index-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 1rem;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    border-radius: 8px;
+    transition: background 0.15s, color 0.15s;
+    line-height: 1.3;
+  }
+  .index-nav a:hover { background: var(--warm-white); color: var(--ink); }
+  .index-nav a.active { background: var(--accent-light); color: var(--accent); font-weight: 500; }
+  .nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; transition: background 0.15s; }
+  .index-nav a.active .nav-dot { background: var(--accent); }
+  .index-nav a:hover .nav-dot { background: var(--ink-muted); }
+  .back-top {
+    display: block;
+    margin: 1rem 1rem 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .back-top:hover { color: var(--ink); border-color: var(--border-strong); }
+  @media (max-width: 860px) { .index-nav { display: none; } }
+
+  /* ─── CHAPTER BAND ─── */
+  .chapter-band {
+    padding: 1.75rem 2rem;
+    margin: 2.5rem 0 2rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .chapter-band.cb-orange { background: var(--accent); }
+  .chapter-band.cb-teal   { background: #0A6454; }
+  .chapter-band.cb-purple { background: #4A2880; }
+  .chapter-band.cb-ink    { background: var(--ink); }
+  .chapter-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+  }
+  .chapter-band p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 0.25rem;
+  }
+  .chapter-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  /* ─── SECTION ─── */
+  .section { margin-bottom: 2.5rem; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.25rem;
+  }
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .badge-accent  { background: var(--accent); }
+  .badge-teal    { background: var(--teal); }
+  .badge-gold    { background: var(--gold); }
+  .badge-ink     { background: var(--ink); }
+  .badge-red     { background: var(--red); }
+  .badge-blue    { background: var(--blue); }
+  .badge-purple  { background: var(--purple); }
+  .section h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .section-intro {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .section-intro p { color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .section-intro p:last-child { margin-bottom: 0; }
+  .section-intro strong { color: var(--ink); font-weight: 600; }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .card p { color: var(--ink-soft); margin-bottom: 0.75rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--ink); font-weight: 600; }
+
+  /* ─── CALLOUT BOXES ─── */
+  .mindset, .callout-orange {
+    background: var(--accent-light);
+    border: 1.5px solid rgba(212,87,12,0.2);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .mindset-label, .callout-orange .callout-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.4rem;
+  }
+  .mindset p, .callout-orange p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  .tip-box, .callout-teal {
+    background: var(--teal-light);
+    border: 1.5px solid rgba(13,127,107,0.2);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .tip-label, .callout-teal .callout-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.4rem;
+  }
+  .tip-box p, .callout-teal p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  .warning-box, .callout-gold {
+    background: var(--gold-light);
+    border: 1.5px solid rgba(184,134,11,0.25);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .warning-label, .callout-gold .callout-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .warning-box p, .callout-gold p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  .callout-red {
+    background: var(--red-light);
+    border: 1.5px solid rgba(192,57,43,0.2);
+    border-left: 4px solid var(--red);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .callout-red .callout-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 0.35rem; }
+  .callout-red p { font-size: 0.93rem; color: var(--ink-soft); }
+
+  .callout-purple {
+    background: var(--purple-light);
+    border: 1.5px solid rgba(107,63,160,0.2);
+    border-left: 4px solid var(--purple);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .callout-purple .callout-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.35rem; }
+  .callout-purple p { font-size: 0.93rem; color: var(--ink-soft); }
+
+  .callout-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.35rem; }
+
+  /* ─── PROMPT BLOCK ─── */
+  .prompt-block {
+    background: #1E1E1C;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 1rem 0;
+  }
+  .prompt-label {
+    background: #2A2A28;
+    color: var(--accent-mid);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 8px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .prompt-text {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #D4D0C8;
+    padding: 1rem 1.25rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  .prompt-text em { color: var(--accent-mid); font-style: normal; font-weight: 600; }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    border: 1.5px solid var(--teal);
+    flex-shrink: 0; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-icon::after {
+    content: '';
+    width: 6px; height: 3px;
+    border-left: 1.5px solid var(--teal);
+    border-bottom: 1.5px solid var(--teal);
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .x-icon {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--red-light);
+    border: 1.5px solid var(--red);
+    flex-shrink: 0; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--red);
+  }
+
+  /* ─── DO/DON'T ─── */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 560px) { .do-dont { grid-template-columns: 1fr; } }
+  .do-box, .dont-box { border-radius: var(--radius); padding: 1.25rem; }
+  .do-box   { background: var(--teal-light); border: 1px solid rgba(13,127,107,0.2); }
+  .dont-box { background: #FEF0F0; border: 1px solid rgba(200,50,50,0.15); }
+  .do-head, .dont-head {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .do-head { color: var(--teal); }
+  .dont-head { color: #B93333; }
+  .do-box p, .dont-box p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.5rem; }
+  .do-box p:last-child, .dont-box p:last-child { margin-bottom: 0; }
+
+  /* ─── RULE CARDS ─── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+  .rule-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .rule-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+  }
+  .rule-card.r-teal::before    { background: var(--teal); }
+  .rule-card.r-accent::before  { background: var(--accent); }
+  .rule-card.r-gold::before    { background: var(--gold); }
+  .rule-card.r-blue::before    { background: var(--blue); }
+  .rule-card.r-ink::before     { background: var(--ink); }
+  .rule-card.r-purple::before  { background: var(--purple); }
+  .rule-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    line-height: 1; position: absolute;
+    top: 1rem; right: 1.25rem;
+    opacity: 0.12;
+  }
+  .rule-title { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; padding-right: 2rem; }
+  .rule-desc  { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.75rem; line-height: 1.6; }
+  .rule-why   { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .rule-card.r-teal   .rule-why { color: var(--teal); }
+  .rule-card.r-accent .rule-why { color: var(--accent); }
+  .rule-card.r-gold   .rule-why { color: var(--gold); }
+  .rule-card.r-blue   .rule-why { color: var(--blue); }
+  .rule-card.r-ink    .rule-why { color: var(--ink); }
+  .rule-card.r-purple .rule-why { color: var(--purple); }
+  .rule-evidence { font-size: 0.85rem; color: var(--ink-muted); font-style: italic; }
+
+  /* ─── CASE STUDIES ─── */
+  .case-fail {
+    background: var(--warm-white);
+    border: 1px solid rgba(192,57,43,0.2);
+    border-left: 4px solid var(--red);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    margin: 1.25rem 0; overflow: hidden;
+  }
+  .case-win {
+    background: var(--warm-white);
+    border: 1px solid rgba(13,127,107,0.2);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    margin: 1.25rem 0; overflow: hidden;
+  }
+  .case-header {
+    padding: 1rem 1.5rem 0.75rem;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .case-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .case-fail .case-icon { background: var(--red-light); color: var(--red); }
+  .case-win  .case-icon { background: var(--teal-light); color: var(--teal); }
+  .case-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 3px; }
+  .case-fail .case-label { color: var(--red); }
+  .case-win  .case-label { color: var(--teal); }
+  .case-title { font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .case-body { padding: 0 1.5rem 1.25rem 1.5rem; }
+  .case-body p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.6rem; line-height: 1.6; }
+  .case-body p:last-child { margin-bottom: 0; }
+  .case-body strong { color: var(--ink); }
+  .case-lesson {
+    padding: 0.9rem 1.5rem;
+    border-top: 1px solid rgba(0,0,0,0.07);
+  }
+  .case-fail .case-lesson { background: var(--red-light); }
+  .case-win  .case-lesson { background: var(--teal-light); }
+  .lesson-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .case-fail .lesson-label { color: var(--red); }
+  .case-win  .lesson-label { color: var(--teal); }
+  .case-lesson p { font-size: 0.85rem; color: var(--ink-soft); }
+
+  /* ─── PROBLEM/SOLUTION ─── */
+  .prob-sol {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden; margin: 1rem 0;
+  }
+  .prob-part, .sol-part { padding: 1.1rem 1.5rem; }
+  .prob-part {
+    background: var(--red-light);
+    border-bottom: 1px solid rgba(192,57,43,0.12);
+  }
+  .part-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .prob-part .part-label { color: var(--red); }
+  .sol-part  .part-label { color: var(--teal); }
+  .part-quote {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem; color: var(--ink);
+    padding: 8px 12px; border-radius: 6px;
+    margin: 0.4rem 0 0.5rem; line-height: 1.5;
+  }
+  .prob-part .part-quote { background: rgba(192,57,43,0.07); }
+  .sol-part  .part-quote { background: rgba(13,127,107,0.07); color: #0a5c48; }
+  .why-wrong { font-size: 0.82rem; font-style: italic; color: var(--red);  margin-top: 0.3rem; }
+  .why-right { font-size: 0.82rem; font-style: italic; color: var(--teal); margin-top: 0.3rem; }
+
+  /* ─── PROMPT COMPARE ─── */
+  .prompt-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin: 1rem 0;
+  }
+  @media (max-width: 600px) { .prompt-compare { grid-template-columns: 1fr; } }
+  .pc-block { border-radius: var(--radius); overflow: hidden; }
+  .pc-header {
+    padding: 7px 14px; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .pc-bad  .pc-header { background: #2C1A1A; color: #F08080; }
+  .pc-good .pc-header { background: #0A2018; color: #6DD5B8; }
+  .pc-body {
+    padding: 1rem 1.25rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap;
+  }
+  .pc-bad  .pc-body { background: #1E1410; color: #C8B8B8; }
+  .pc-good .pc-body { background: #0D1A14; color: #A8D4C0; }
+  .pc-bad  .pc-body em { color: #F08080; font-style: normal; font-weight: 600; }
+  .pc-good .pc-body em { color: #6DD5B8; font-style: normal; font-weight: 600; }
+  .pc-result { font-size: 11px; padding: 7px 14px; font-style: italic; }
+  .pc-bad  .pc-result { background: #2C1A1A; color: #A07070; }
+  .pc-good .pc-result { background: #0A2018; color: #5A9A80; }
+
+  /* ─── RISK GRID ─── */
+  .risk-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border-radius: var(--radius); overflow: hidden; margin: 1.25rem 0;
+  }
+  .risk-cell { padding: 1rem 1.25rem; background: var(--warm-white); }
+  .risk-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .risk-low .risk-label { color: var(--teal); }
+  .risk-med .risk-label { color: var(--gold); }
+  .risk-high .risk-label { color: var(--red); }
+  .risk-cell h4 { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+  .risk-cell ul { list-style: none; }
+  .risk-cell li { font-size: 0.82rem; color: var(--ink-soft); padding: 2px 0; }
+  .risk-cell li::before { content: '→ '; color: var(--ink-muted); }
+  @media (max-width: 600px) { .risk-row { grid-template-columns: 1fr; } }
+
+  /* ─── TABLES ─── */
+  .ref-table, .data-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.9rem; background: var(--warm-white);
+    border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); margin: 1rem 0;
+  }
+  .ref-table th, .data-table th {
+    background: var(--ink); color: white;
+    padding: 10px 14px; text-align: left;
+    font-weight: 600; font-size: 12px; letter-spacing: 0.05em;
+  }
+  .ref-table td, .data-table td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    color: var(--ink-soft); vertical-align: top;
+  }
+  .ref-table tr:last-child td, .data-table tr:last-child td { border-bottom: none; }
+  .ref-table tr:nth-child(even) td, .data-table tr:nth-child(even) td { background: var(--cream); }
+  .ref-table td:first-child, .data-table td:first-child { font-weight: 500; color: var(--ink); }
+
+  /* ─── DIVIDER ─── */
+  .divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
+
+  /* ─── SUBHEAD ─── */
+  .subhead { font-size: 1.1rem; font-weight: 600; color: var(--ink); margin: 1.5rem 0 0.75rem; }
+
+  /* ─── PHASE STEPS ─── */
+  .phase-steps {
+    position: relative; padding-left: 2rem;
+    border-left: 2px solid var(--border-strong); margin: 1rem 0;
+  }
+  .phase-step { position: relative; margin-bottom: 1.5rem; }
+  .phase-step::before {
+    content: ''; position: absolute;
+    left: -2.35rem; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--cream);
+    outline: 2px solid var(--accent);
+  }
+  .phase-step.ps-teal::before   { background: var(--teal);   outline-color: var(--teal); }
+  .phase-step.ps-purple::before { background: var(--purple); outline-color: var(--purple); }
+  .phase-step h4 { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.25rem; }
+  .phase-step p  { font-size: 0.9rem;  color: var(--ink-soft); }
+
+  /* ─── CALLOUT ROW (numbers) ─── */
+  .callout-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem; margin: 1.5rem 0;
+  }
+  .callout-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem; text-align: center;
+  }
+  .callout-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--accent); line-height: 1; margin-bottom: 0.35rem;
+  }
+  .callout-label-sm { font-size: 12px; font-weight: 500; color: var(--ink-muted); line-height: 1.4; }
+
+  /* ─── SOFTWARE SECTION SPECIFICS ─── */
+  .workflow-steps {
+    counter-reset: wf;
+    margin: 1.25rem 0;
+  }
+  .workflow-step {
+    display: flex; gap: 16px;
+    margin-bottom: 1.25rem;
+    align-items: flex-start;
+  }
+  .wf-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .wf-body h4 { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+  .wf-body p  { font-size: 0.88rem; color: var(--ink-soft); }
+
+  .sw-do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin: 1rem 0;
+  }
+  @media (max-width: 560px) { .sw-do-dont { grid-template-columns: 1fr; } }
+  .sw-do, .sw-dont {
+    border-radius: var(--radius); padding: 1.25rem; overflow: hidden;
+  }
+  .sw-do   { background: var(--purple-light); border: 1px solid rgba(107,63,160,0.18); }
+  .sw-dont { background: #FEF0F0;             border: 1px solid rgba(200,50,50,0.15); }
+  .sw-head {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .sw-do   .sw-head { color: var(--purple); }
+  .sw-dont .sw-head { color: #B93333; }
+  .sw-do p, .sw-dont p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.5rem; }
+  .sw-do p:last-child, .sw-dont p:last-child { margin-bottom: 0; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(250,248,243,0.5);
+    text-align: center; padding: 2.5rem 2rem;
+    font-size: 13px;
+  }
+  footer strong { color: rgba(250,248,243,0.85); }
+  footer .footer-parts {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    justify-content: center; margin-top: 0.75rem;
+  }
+  footer .footer-tag {
+    font-size: 11px; font-weight: 500;
+    color: rgba(250,248,243,0.4);
+    background: rgba(250,248,243,0.06);
+    border: 1px solid rgba(250,248,243,0.1);
+    padding: 3px 12px; border-radius: 100px;
+  }
+
+  @media print { .index-nav { display: none; } body { background: white; } }
+</style>
+</head>
+<body id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">The Complete Guide · 2025 Edition</div>
+  <h1>AI at Work —<br><span class="h-orange">From Zero</span> to <span class="h-green">Actually Useful</span></h1>
+  <p class="hero-sub">Everything a beginner needs: how it works, how to prompt it well, real-world failures to learn from, and a dedicated guide to building software with AI — without shooting yourself in the foot.</p>
+  <div class="hero-parts">
+    <span class="hero-part"><span class="dot dot-orange"></span>Part 1: The Foundations</span>
+    <span class="hero-part"><span class="dot dot-green"></span>Part 2: Rules, Reality & Examples</span>
+    <span class="hero-part"><span class="dot dot-purple"></span>Part 3: Building Software with AI</span>
+  </div>
+</div>
+
+<!-- PAGE WRAP -->
+<div class="page-wrap">
+
+<!-- NAV -->
+<nav class="index-nav" id="index-nav">
+  <div class="index-nav-title">Contents</div>
+  <div class="nav-section-label">Part 1 — Foundations</div>
+  <a href="#what-is-llm"><span class="nav-dot"></span>What is an LLM?</a>
+  <a href="#right-tool"><span class="nav-dot"></span>Is AI the right tool?</a>
+  <a href="#good-prompt"><span class="nav-dot"></span>Writing good prompts</a>
+  <a href="#small-steps"><span class="nav-dot"></span>Work in small steps</a>
+  <a href="#common-tasks"><span class="nav-dot"></span>Common task templates</a>
+  <a href="#review"><span class="nav-dot"></span>Always review</a>
+  <a href="#fixing"><span class="nav-dot"></span>Fixing bad outputs</a>
+  <div class="nav-section-label">Part 2 — Deep Dive</div>
+  <a href="#golden-rules"><span class="nav-dot"></span>10 golden rules</a>
+  <a href="#risk-levels"><span class="nav-dot"></span>Risk levels by task</a>
+  <a href="#failures"><span class="nav-dot"></span>Famous failures</a>
+  <a href="#successes"><span class="nav-dot"></span>Real successes</a>
+  <a href="#prompt-anatomy"><span class="nav-dot"></span>Prompt anatomy</a>
+  <a href="#bad-vs-good"><span class="nav-dot"></span>Bad vs good prompts</a>
+  <a href="#problems"><span class="nav-dot"></span>Common problems & fixes</a>
+  <a href="#never-do"><span class="nav-dot"></span>The "never do" list</a>
+  <div class="nav-section-label">Part 3 — Software</div>
+  <a href="#sw-mindset"><span class="nav-dot"></span>The right mindset</a>
+  <a href="#sw-workflow"><span class="nav-dot"></span>A workflow that works</a>
+  <a href="#sw-prompts"><span class="nav-dot"></span>Software prompt templates</a>
+  <a href="#sw-dodont"><span class="nav-dot"></span>Dos and don'ts</a>
+  <a href="#sw-problems"><span class="nav-dot"></span>When it goes wrong</a>
+  <a href="#quick-ref"><span class="nav-dot"></span>Quick reference</a>
+  <a href="#checklist"><span class="nav-dot"></span>Final checklist</a>
+  <a href="#top" class="back-top">↑ Back to top</a>
+</nav>
+
+<div class="main-content">
+
+<!-- ═══════════════════════════════════ -->
+<!-- PART 1 BAND -->
+<!-- ═══════════════════════════════════ -->
+<div class="chapter-band cb-orange">
+  <div class="chapter-icon">📖</div>
+  <div>
+    <h2>Part 1 — The Foundations</h2>
+    <p>What AI actually is, how to prompt it, and how to get consistent results from scratch</p>
+  </div>
+</div>
+
+<!-- WHAT IS AN LLM -->
+<div class="section" id="what-is-llm">
+  <div class="section-header">
+    <div class="step-badge badge-accent">1</div>
+    <h2>What is an LLM — and what is it not?</h2>
+  </div>
+  <div class="card">
+    <p>A <strong>Large Language Model (LLM)</strong> is a type of AI trained on enormous amounts of text. It learns patterns in language and uses them to predict what should come next — whether that's finishing a sentence, writing an email, or answering a question.</p>
+    <p>Tools like ChatGPT, Claude, Gemini, and Copilot are all built on LLMs. They don't "think" the way humans do. They generate responses that are statistically likely to be useful, based on patterns in their training data.</p>
+  </div>
+  <div class="mindset">
+    <div class="mindset-label">The most useful mental model</div>
+    <p>Think of an LLM as an extremely well-read, fast, and confident assistant who has absorbed millions of books, articles, and documents — but hasn't lived in the real world. It knows a lot, it sounds certain, and it sometimes makes things up. Your job is to direct it, check it, and add the judgement it doesn't have.</p>
+  </div>
+  <div class="callout-row">
+    <div class="callout-card"><div class="callout-num">1T+</div><div class="callout-label-sm">words in a typical LLM's training data</div></div>
+    <div class="callout-card"><div class="callout-num">0</div><div class="callout-label-sm">memory between separate conversations</div></div>
+    <div class="callout-card"><div class="callout-num">~3%</div><div class="callout-label-sm">hallucination rate on everyday tasks</div></div>
+    <div class="callout-card"><div class="callout-num">10×</div><div class="callout-label-sm">faster first draft vs writing from scratch</div></div>
+  </div>
+  <div class="warning-box">
+    <div class="warning-label">Critical distinction</div>
+    <p>LLMs are not search engines. They don't look things up in real time (unless specifically told to). They generate text based on patterns — which means they can produce confident, well-formatted, completely wrong information. Always verify facts, statistics, citations, and anything you'll act on.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- IS AI THE RIGHT TOOL -->
+<div class="section" id="right-tool">
+  <div class="section-header">
+    <div class="step-badge badge-teal">2</div>
+    <h2>Is AI the right tool for this task?</h2>
+  </div>
+  <div class="card">
+    <p>Not every task benefits from AI. The biggest time-wasters happen when people try to use AI for things it's genuinely bad at — and get frustrated when it doesn't work. Knowing the difference saves hours.</p>
+  </div>
+  <div class="do-dont">
+    <div class="do-box">
+      <div class="do-head">AI is great at</div>
+      <p>Drafting and rewriting content</p>
+      <p>Summarising long documents</p>
+      <p>Generating ideas and options</p>
+      <p>Structuring reports and presentations</p>
+      <p>Translating jargon into plain English</p>
+      <p>Writing templates and frameworks</p>
+      <p>Building simple tools and trackers</p>
+      <p>Code: writing, explaining, and debugging</p>
+      <p>Creating step-by-step instructions</p>
+    </div>
+    <div class="dont-box">
+      <div class="dont-head">AI struggles with</div>
+      <p>Real-time or recent information</p>
+      <p>Specific internal company knowledge</p>
+      <p>Reliable statistics (always verify)</p>
+      <p>Legal and compliance judgements</p>
+      <p>Reading your political landscape</p>
+      <p>Knowing your audience personally</p>
+      <p>Replacing your expertise and judgement</p>
+      <p>Confidential or sensitive decisions</p>
+    </div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-label">Quick test</div>
+    <p>Before using AI, ask: <strong>Could I give a smart junior person the same brief and get something useful?</strong> If yes, AI can help. If the task requires insider knowledge, real-time data, or firm legal/medical accountability — AI is a starting point at best, and you still need human expertise to finish it.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- GOOD PROMPTS -->
+<div class="section" id="good-prompt">
+  <div class="section-header">
+    <div class="step-badge badge-accent">3</div>
+    <h2>How to write a good prompt</h2>
+  </div>
+  <div class="card">
+    <p>The quality of what AI gives you is almost entirely determined by the quality of what you ask for. <strong>Vague in, vague out.</strong> The five elements below — used together — will transform your results.</p>
+  </div>
+  <div class="phase-steps">
+    <div class="phase-step">
+      <h4>1. Give it a role</h4>
+      <p>"Act as a senior HR manager..." or "You are an experienced copywriter..." — this narrows the tone, vocabulary, and depth of the response.</p>
+    </div>
+    <div class="phase-step">
+      <h4>2. State the task clearly</h4>
+      <p>Say exactly what you want: "Write a one-page briefing", "Summarise this into 5 bullet points", "List the pros and cons of..." — don't hint at it.</p>
+    </div>
+    <div class="phase-step">
+      <h4>3. Add context</h4>
+      <p>Background the AI needs: who the audience is, what company/sector, what's already been tried, what the tone should feel like. The more relevant context, the more targeted the output.</p>
+    </div>
+    <div class="phase-step">
+      <h4>4. Specify format and length</h4>
+      <p>Tell it how you want the output structured: "Under 200 words", "Use numbered steps", "Format as a table", "Three short paragraphs, no bullet points". Without this, it decides — and often over-delivers.</p>
+    </div>
+    <div class="phase-step">
+      <h4>5. Add constraints if needed</h4>
+      <p>"Do not include pricing", "Avoid jargon", "Don't mention competitors" — these prevent the AI from adding things you don't want.</p>
+    </div>
+  </div>
+  <div class="prompt-block">
+    <div class="prompt-label">Example of a full prompt using all 5 elements</div>
+    <div class="prompt-text"><em>Role:</em> Act as an experienced internal communications manager.
+<em>Task:</em> Write an announcement email to staff about our new flexible working policy.
+<em>Context:</em> We're a 200-person professional services firm. The policy allows WFH 3 days a week. Some managers are nervous about productivity.
+<em>Format:</em> Under 250 words, three short paragraphs, no bullet points.
+<em>Constraints:</em> Warm but professional tone. Don't mention that managers raised concerns. Don't use corporate buzzwords like "synergy" or "leverage".</div>
+  </div>
+  <div class="mindset">
+    <div class="mindset-label">The single best upgrade</div>
+    <p>If you can only change one thing, add <strong>an example of the style you want</strong>. "Write it in a style similar to this: [paste an email you like]" outperforms any amount of description. Showing beats telling, every time.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SMALL STEPS -->
+<div class="section" id="small-steps">
+  <div class="section-header">
+    <div class="step-badge badge-gold">4</div>
+    <h2>Work in small steps, not one big request</h2>
+  </div>
+  <div class="card">
+    <p>The biggest mistake beginners make: asking for everything at once. "Write a full strategy document, including an executive summary, three options, a risk assessment, and a recommendation" — this almost always produces shallow, generic output across all sections.</p>
+    <p><strong>Break complex tasks into individual requests.</strong> AI gives better results to focused questions, the same way a good employee does better work when they're not juggling twelve things at once.</p>
+  </div>
+  <div class="phase-steps">
+    <div class="phase-step ps-teal">
+      <h4>Step 1 — Ask for a structure or outline first</h4>
+      <p>"Before writing anything, suggest a structure for this. Ask me any questions you need to understand the task better."</p>
+    </div>
+    <div class="phase-step ps-teal">
+      <h4>Step 2 — Build one section at a time</h4>
+      <p>Once the structure is agreed, ask it to write each section individually. You'll get better depth on each part.</p>
+    </div>
+    <div class="phase-step ps-teal">
+      <h4>Step 3 — Iterate on each piece</h4>
+      <p>"Make section 2 shorter", "Add a specific example here", "Change the tone in the intro to be more direct".</p>
+    </div>
+    <div class="phase-step ps-teal">
+      <h4>Step 4 — Combine and polish at the end</h4>
+      <p>"Here are the sections. Now read them all and suggest any edits to make the whole thing feel cohesive."</p>
+    </div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-label">When to start a fresh chat</div>
+    <p>Start a new conversation for each major new task. Long conversations with lots of back-and-forth accumulate conflicting context — and AI quality degrades noticeably after a lot of exchanges. Think of each chat as a dedicated working session, not one endless thread.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMMON TASK TEMPLATES -->
+<div class="section" id="common-tasks">
+  <div class="section-header">
+    <div class="step-badge badge-accent">5</div>
+    <h2>Ready-to-use templates for common tasks</h2>
+  </div>
+  <div class="card">
+    <p>Copy these prompts directly. Replace the parts in [brackets] with your specifics. These follow the five-element structure and will produce consistently better results than a blank-page request.</p>
+  </div>
+
+  <h3 class="subhead">Writing a professional email</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Copy &amp; adapt this</div>
+    <div class="prompt-text">Write a professional email to [recipient — e.g. "a senior client"] about [topic].
+
+Context: [one sentence of background].
+Tone: [e.g. "warm but professional", "direct and concise", "apologetic but confident"].
+Length: [e.g. "under 150 words"].
+Include: [any specific points it must cover].
+Do not include: [anything to avoid — e.g. "do not mention pricing yet"].</div>
+  </div>
+
+  <h3 class="subhead">Summarising documents or data</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Copy &amp; adapt this</div>
+    <div class="prompt-text">Read the following [document/report/data] and give me:
+1. A 3-sentence executive summary.
+2. The top 5 key points.
+3. Any risks or red flags worth flagging.
+4. Suggested next steps.
+
+[Paste your text below — remove any confidential info first]</div>
+  </div>
+
+  <h3 class="subhead">Generating ideas</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Copy &amp; adapt this</div>
+    <div class="prompt-text">Act as a [relevant expert — e.g. "senior marketing strategist"].
+
+Generate 10 ideas for [goal]. Context: [2–3 sentences about your organisation, audience, and constraints].
+
+For each idea, give: the idea in one sentence, why it fits our context, and one potential downside.
+
+After listing all 10, tell me which 3 you'd prioritise and why.</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REVIEW -->
+<div class="section" id="review">
+  <div class="section-header">
+    <div class="step-badge badge-accent">6</div>
+    <h2>Always review — AI makes mistakes</h2>
+  </div>
+  <div class="card">
+    <p>AI tools can sound completely confident while being completely wrong. This is called <strong>"hallucination"</strong> — it generates plausible-sounding content that isn't accurate. It's most likely to happen with specific facts, statistics, names, dates, and legal or regulatory information.</p>
+  </div>
+  <ul class="checklist">
+    <li><span class="check-icon"></span><span>Check any specific numbers, statistics, or dates against a real source</span></li>
+    <li><span class="check-icon"></span><span>Don't use AI-generated legal, medical, or compliance advice without expert review</span></li>
+    <li><span class="check-icon"></span><span>Read the full output before sending or publishing anything</span></li>
+    <li><span class="check-icon"></span><span>If something sounds odd, ask the AI to explain its reasoning — this often reveals gaps</span></li>
+    <li><span class="check-icon"></span><span>Add your own knowledge, judgement, and company-specific context before finalising</span></li>
+  </ul>
+  <div class="mindset">
+    <div class="mindset-label">The review rule</div>
+    <p>Treat every AI output like a first draft from a smart but junior colleague. Useful starting point — but it goes through you before it goes anywhere else.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FIXING BAD OUTPUTS -->
+<div class="section" id="fixing">
+  <div class="section-header">
+    <div class="step-badge badge-ink">7</div>
+    <h2>When the output isn't right</h2>
+  </div>
+  <div class="card">
+    <p>Don't scrap the whole conversation and start again. Instead, <strong>tell it what's wrong and ask it to fix that specific thing.</strong> The AI remembers what you've already said in the chat.</p>
+  </div>
+  <table class="ref-table">
+    <thead><tr><th>Problem</th><th>What to type back</th></tr></thead>
+    <tbody>
+      <tr><td>Too long</td><td>"Cut this down to half the length. Keep the key points, remove the filler."</td></tr>
+      <tr><td>Too formal / robotic</td><td>"Rewrite this in a more conversational tone — like a human wrote it, not a press release."</td></tr>
+      <tr><td>Too vague / no substance</td><td>"This is too generic. Add specific examples relevant to [your industry / situation]."</td></tr>
+      <tr><td>Wrong format</td><td>"Reformat this as [bullet points / a table / numbered steps / short paragraphs]."</td></tr>
+      <tr><td>Missed a key point</td><td>"You didn't mention [X]. Add a section covering that, in the same tone as the rest."</td></tr>
+      <tr><td>Too many caveats</td><td>"Remove the excessive disclaimers. I need a direct, actionable version."</td></tr>
+      <tr><td>Sounds like AI</td><td>"Rewrite this so it doesn't sound like it was written by an AI. More natural, less buzzwords."</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- PART 2 BAND -->
+<!-- ═══════════════════════════════════ -->
+<div class="chapter-band cb-teal" style="margin-top:3rem;">
+  <div class="chapter-icon">🔍</div>
+  <div>
+    <h2>Part 2 — Rules, Reality & Real Examples</h2>
+    <p>The ten rules with the "why" behind them, real failures, and what good looks like</p>
+  </div>
+</div>
+
+<!-- GOLDEN RULES -->
+<div class="section" id="golden-rules">
+  <div class="section-header">
+    <div class="step-badge badge-teal">★</div>
+    <h2>The 10 golden rules — with the "why" behind each one</h2>
+  </div>
+  <div class="section-intro">
+    <p>Most guides tell you what to do. This section explains <strong>why each rule matters</strong>, what actually happens when you break it, and the evidence behind it. These come from documented failures and research on how LLMs behave in practice.</p>
+  </div>
+
+  <div class="rules-grid">
+    <div class="rule-card r-teal">
+      <div class="rule-num">01</div>
+      <div class="rule-title">Be specific — precision drives quality</div>
+      <div class="rule-desc">Vague inputs force the AI to guess. When it guesses, it defaults to the most "average" possible answer. <strong>Structured prompts improve output relevance by 2–5× versus open-ended ones.</strong></div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">You ask for "a report on sales." You get three paragraphs about why sales is important — no format, no data, no depth. The AI had nothing to work with.</div>
+    </div>
+    <div class="rule-card r-accent">
+      <div class="rule-num">02</div>
+      <div class="rule-title">One task per message</div>
+      <div class="rule-desc">When you ask for three things at once, the AI typically does one well and the others shallowly. <strong>Complex multi-part prompts produce disjointed or incomplete outputs.</strong></div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">"Write a summary, then a slide deck, then translate it to French" produces mediocre work across all three. Each task separately takes 3 minutes and produces far better results.</div>
+    </div>
+    <div class="rule-card r-gold">
+      <div class="rule-num">03</div>
+      <div class="rule-title">Give context every time</div>
+      <div class="rule-desc">Each new chat starts from zero. The AI doesn't know your company, your audience, or your tone preferences. <strong>Over 90% of workers use AI without providing company context</strong> — which is why outputs feel generic.</div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">"Write an email to our client" produces a template. "Our client is a risk-averse NHS procurement team and this is a follow-up after a missed deadline" produces something actually useful.</div>
+    </div>
+    <div class="rule-card r-blue">
+      <div class="rule-num">04</div>
+      <div class="rule-title">Assign a role</div>
+      <div class="rule-desc">Telling the AI "act as a senior HR manager" narrows its scope and applies the right lens. Without a role, it defaults to a generalist tone that suits no-one. <strong>Role-based prompts consistently produce more expert output.</strong></div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">"Explain our new policy" gets a Wikipedia-style overview. "Act as an internal comms manager writing for frontline staff with no HR background" gets accessible, human language.</div>
+    </div>
+    <div class="rule-card r-ink">
+      <div class="rule-num">05</div>
+      <div class="rule-title">Always verify facts and citations</div>
+      <div class="rule-desc">LLMs are trained to produce fluent, plausible text — not verified facts. They will confidently cite studies that don't exist. <strong>This is not a bug — it is a fundamental feature of how the technology works.</strong></div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">In 2025, Deloitte Australia submitted a report containing fabricated academic references generated by AI — a AU$440,000 contract that required a partial refund and significant reputational damage.</div>
+    </div>
+    <div class="rule-card r-teal">
+      <div class="rule-num">06</div>
+      <div class="rule-title">Iterate — the first draft is a start</div>
+      <div class="rule-desc">Most people accept the first response and walk away. This is the single biggest productivity mistake. <strong>Continuing to refine takes 2 minutes and produces 40–60% better results.</strong></div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">The first output is the AI's best guess. Iteration is where you make it yours. "Make it shorter / add an example / change the tone" — these are one-line follow-ups, not restarts.</div>
+    </div>
+    <div class="rule-card r-accent">
+      <div class="rule-num">07</div>
+      <div class="rule-title">Start fresh for new topics</div>
+      <div class="rule-desc">Earlier messages bleed into later responses. If you've been discussing a marketing brief, your legal question will be coloured by that context. <strong>Start a new chat for each distinct task.</strong></div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">Research found reasoning quality degrades after roughly 3,000 tokens of conversation — well before most people notice quality dropping. Long messy sessions produce progressively worse outputs.</div>
+    </div>
+    <div class="rule-card r-gold">
+      <div class="rule-num">08</div>
+      <div class="rule-title">Never input real confidential data</div>
+      <div class="rule-desc">Data entered into public AI tools is subject to the platform's privacy policy and may be used to train models. <strong>Samsung engineers leaked proprietary source code via ChatGPT in 2023</strong> — leading to a company-wide ban.</div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">Real client names, financial figures, employee data, and unreleased product details should never enter a public AI tool. Use anonymised examples or fictional placeholders instead.</div>
+    </div>
+    <div class="rule-card r-blue">
+      <div class="rule-num">09</div>
+      <div class="rule-title">Treat output as draft — add your judgement</div>
+      <div class="rule-desc">AI doesn't know your organisation's politics, your client's history, or the nuance in your market. <strong>The professional value you add is the judgement, context, and sign-off the AI cannot provide.</strong></div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">An AI-written proposal doesn't know the client hates jargon, the budget was cut, or a competitor just dropped their price. You do. Without your layer, output is generic at best.</div>
+    </div>
+    <div class="rule-card r-ink">
+      <div class="rule-num">10</div>
+      <div class="rule-title">Ask it to reason, not just answer</div>
+      <div class="rule-desc">Adding "think through this step by step before giving your answer" — chain-of-thought prompting — measurably improves accuracy. <strong>One study found this reduced GPT-4o's error rate from 53% to 23% on difficult reasoning tasks.</strong></div>
+      <div class="rule-why">Why breaking this hurts</div>
+      <div class="rule-evidence">Without being asked to reason, the AI jumps to the most probable-sounding answer. Asking it to show its work catches logical gaps before they reach your output.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RISK LEVELS -->
+<div class="section" id="risk-levels">
+  <div class="section-header">
+    <div class="step-badge badge-gold">!</div>
+    <h2>Risk level by task type</h2>
+  </div>
+  <div class="section-intro">
+    <p>Not all AI tasks carry the same risk. The lower the stakes of an error, the more freely you can use AI output. The higher the stakes, the more rigorous your review needs to be.</p>
+  </div>
+  <div class="risk-row">
+    <div class="risk-cell risk-low">
+      <div class="risk-label">Low risk</div>
+      <h4>Use freely, light review</h4>
+      <ul>
+        <li>Internal brainstorming</li>
+        <li>First-draft emails</li>
+        <li>Summarising your own notes</li>
+        <li>Structuring a presentation</li>
+        <li>Simple code / scripts</li>
+        <li>Rewriting for clarity</li>
+      </ul>
+    </div>
+    <div class="risk-cell risk-med">
+      <div class="risk-label">Medium risk</div>
+      <h4>Use with careful review</h4>
+      <ul>
+        <li>Client-facing documents</li>
+        <li>Any document with numbers</li>
+        <li>Research summaries with citations</li>
+        <li>Public-facing content</li>
+        <li>Production code</li>
+        <li>Process documentation</li>
+      </ul>
+    </div>
+    <div class="risk-cell risk-high">
+      <div class="risk-label">High risk</div>
+      <h4>Expert review required</h4>
+      <ul>
+        <li>Legal or regulatory advice</li>
+        <li>Medical guidance</li>
+        <li>Financial recommendations</li>
+        <li>Compliance documentation</li>
+        <li>Safety-critical systems</li>
+        <li>Formal commitments / contracts</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FAILURES -->
+<div class="section" id="failures">
+  <div class="section-header">
+    <div class="step-badge badge-red">✕</div>
+    <h2>Famous failures — what went wrong and why</h2>
+  </div>
+  <div class="section-intro">
+    <p>These aren't hypotheticals. Each case below is documented and publicly reported. The pattern across all of them is the same: <strong>a human bypassed their own review process because the AI output looked confident and professional.</strong></p>
+  </div>
+
+  <div class="case-fail">
+    <div class="case-header">
+      <div class="case-icon">✕</div>
+      <div>
+        <div class="case-label">Failure · Consulting / Government</div>
+        <div class="case-title">Deloitte Australia's fabricated government report — 2025</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <p>A team at Deloitte Australia used GPT-4o to help draft a workforce trends report for a government client — a AU$440,000 contract. When scrutinised, most of its references were fiction. The AI had generated fake academic papers on workplace inclusion, including a bogus excerpt from an imaginary court case.</p>
+      <p><strong>What went wrong:</strong> The team used AI output to fill a report with supporting evidence but never verified whether the sources existed. The references were perfectly formatted and sounded credible — but they didn't exist.</p>
+      <p>Deloitte admitted AI use and agreed to refund part of the contract fee. The reputational damage was significantly larger than the financial exposure.</p>
+    </div>
+    <div class="case-lesson">
+      <div class="lesson-label">The lesson</div>
+      <p>Never use AI to generate a list of sources and assume they're real. Always look up every reference independently — AI will produce perfectly formatted, believable citations to papers that were never written.</p>
+    </div>
+  </div>
+
+  <div class="case-fail">
+    <div class="case-header">
+      <div class="case-icon">✕</div>
+      <div>
+        <div class="case-label">Failure · Customer Service / Airline</div>
+        <div class="case-title">Air Canada's chatbot invented a refund policy — 2024</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <p>A passenger asked Air Canada's AI chatbot about bereavement fares. The chatbot confidently explained a bereavement fare policy that did not exist. When the passenger applied for the discount, Air Canada refused — and the passenger took the matter to a Canadian tribunal, which ruled the airline was bound by what its chatbot had said. <strong>Air Canada was ordered to pay damages.</strong></p>
+      <p><strong>What went wrong:</strong> The chatbot was deployed as a customer-facing authority on policy, without sufficient grounding in actual policy documents and without human oversight for responses about specific entitlements.</p>
+    </div>
+    <div class="case-lesson">
+      <div class="lesson-label">The lesson</div>
+      <p>AI used in customer-facing roles can create legal obligations. What it says can be treated as a commitment from your organisation. Any AI tool that makes promises or states policy needs human oversight and tight constraints.</p>
+    </div>
+  </div>
+
+  <div class="case-fail">
+    <div class="case-header">
+      <div class="case-icon">✕</div>
+      <div>
+        <div class="case-label">Failure · Data Privacy / Corporate</div>
+        <div class="case-title">Samsung engineers leak proprietary code via ChatGPT — 2023</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <p>Multiple Samsung semiconductor engineers pasted proprietary source code into ChatGPT to help debug it. The code — confidential intellectual property — was potentially exposed and could no longer be considered fully secure. Samsung issued a company-wide ban on generative AI tools shortly after. The incident remains one of the most cited examples of <strong>accidental corporate data exposure via AI.</strong></p>
+      <p><strong>What went wrong:</strong> Engineers treated ChatGPT like a private internal tool. It is not. Anything entered into a public AI platform is subject to the platform's data policies.</p>
+    </div>
+    <div class="case-lesson">
+      <div class="lesson-label">The lesson</div>
+      <p>Public AI tools are not private. Never input proprietary code, unreleased product details, client data, or anything confidential. Use anonymised or fictional data when testing prompts.</p>
+    </div>
+  </div>
+
+  <div class="callout-gold">
+    <div class="callout-label">The pattern across all failures</div>
+    <p>In virtually every documented AI failure, the common thread is the same: <strong>a human bypassed their own review process</strong> because the output looked confident and professional. The AI's fluency is its greatest risk. Something can be wrong and convincing at the same time.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SUCCESSES -->
+<div class="section" id="successes">
+  <div class="section-header">
+    <div class="step-badge badge-teal">✓</div>
+    <h2>Real successes — what good AI use actually looks like</h2>
+  </div>
+  <div class="section-intro">
+    <p>These are documented cases from organisations using AI well — with clear tasks, human oversight, and a realistic understanding of what AI is and isn't for. The consistent pattern: <strong>AI handles volume, humans handle judgement.</strong></p>
+  </div>
+
+  <div class="case-win">
+    <div class="case-header">
+      <div class="case-icon">✓</div>
+      <div>
+        <div class="case-label">Success · Sales / Customer Insights</div>
+        <div class="case-title">Sales teams using LLMs to analyse thousands of call recordings</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <p>Organisations using LLMs to summarise and classify customer call recordings have reported <strong>up to 23% improvement in conversion rates</strong> after identifying and acting on patterns in how successful calls differed from unsuccessful ones.</p>
+      <p>The AI doesn't make sales decisions — it surfaces patterns. Humans review the findings, decide what to act on, and coach the team accordingly. The AI does the time-consuming part; humans add the strategic judgement.</p>
+    </div>
+    <div class="case-lesson">
+      <div class="lesson-label">Why this worked</div>
+      <p>Clear, bounded task. Human oversight of the output. No high-stakes decisions delegated to the AI. Used for pattern recognition, not prescription.</p>
+    </div>
+  </div>
+
+  <div class="case-win">
+    <div class="case-header">
+      <div class="case-icon">✓</div>
+      <div>
+        <div class="case-label">Success · Operations / Productivity</div>
+        <div class="case-title">Support teams cutting resolution time by 40%</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <p>Customer support teams using LLMs to draft initial responses to common queries — which human agents review and then send — have reported <strong>40% faster resolution times and significantly higher satisfaction scores</strong>, compared to agents writing from scratch.</p>
+      <p>The agent stays in control. They read the AI-drafted response, adjust as needed, and send. The AI handles the repetitive first draft; the human handles tone, nuance, and edge cases.</p>
+    </div>
+    <div class="case-lesson">
+      <div class="lesson-label">Why this worked</div>
+      <p>Human always in the loop before send. AI used for first drafts only. Low-risk task type with easy human review. Clear output format defined in advance.</p>
+    </div>
+  </div>
+
+  <div class="case-win">
+    <div class="case-header">
+      <div class="case-icon">✓</div>
+      <div>
+        <div class="case-label">Success · Document Processing</div>
+        <div class="case-title">60% faster document processing across industries</div>
+      </div>
+    </div>
+    <div class="case-body">
+      <p>Companies using LLMs for document review, classification, and summarisation consistently report <strong>60% reductions in processing time</strong> for tasks like extracting key terms from contracts, categorising incoming correspondence, and summarising long reports for senior stakeholders.</p>
+      <p>These gains come with a consistent success pattern: AI does the first pass, a human checks the output, and the workflow is designed so errors are easy to catch before they propagate.</p>
+    </div>
+    <div class="case-lesson">
+      <div class="lesson-label">Why this worked</div>
+      <p>AI used for high-volume, low-stakes initial processing. Human review built into the process. Task well-defined and output easy to verify.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROMPT ANATOMY -->
+<div class="section" id="prompt-anatomy">
+  <div class="section-header">
+    <div class="step-badge badge-accent">P</div>
+    <h2>Prompt anatomy — what each component actually does</h2>
+  </div>
+  <div class="section-intro">
+    <p>Understanding why each part of a prompt matters helps you write better ones from scratch — and diagnose why a prompt isn't working.</p>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr><th>Component</th><th>What it does</th><th>Without it</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Role / Persona</td><td>Narrows knowledge scope and sets tone, vocabulary, and depth</td><td>Generic response that doesn't match any specific expertise</td><td>"Act as a senior internal comms manager"</td></tr>
+      <tr><td>Task description</td><td>Tells the AI exactly what action to take</td><td>AI guesses — often wrong or too broad</td><td>"Write a one-page briefing note summarising..."</td></tr>
+      <tr><td>Context / Background</td><td>Gives situational information needed to produce relevant output</td><td>Output ignores your specific situation</td><td>"The audience is non-technical board members"</td></tr>
+      <tr><td>Format specification</td><td>Controls structure, length, layout</td><td>AI chooses its own format, which may not suit your needs</td><td>"Three short paragraphs, under 250 words"</td></tr>
+      <tr><td>Tone instruction</td><td>Shapes the register — formal, casual, assertive, reassuring</td><td>AI defaults to a neutral corporate tone</td><td>"Warm and direct — avoid jargon"</td></tr>
+      <tr><td>Constraints / Exclusions</td><td>Prevents the AI from adding things you don't want</td><td>Output includes caveats, filler, or off-topic content</td><td>"Do not include pricing. Avoid buzzwords"</td></tr>
+      <tr><td>Examples (optional)</td><td>Shows the AI the style you're after — the most powerful technique</td><td>AI interprets instructions as best it can</td><td>"Write it in a style similar to this: [paste example]"</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<!-- BAD VS GOOD PROMPTS -->
+<div class="section" id="bad-vs-good">
+  <div class="section-header">
+    <div class="step-badge badge-ink">↔</div>
+    <h2>Bad vs good prompts — side by side</h2>
+  </div>
+  <div class="section-intro">
+    <p>The difference between a frustrating AI experience and a genuinely useful one is almost always in how the request was written. Here are the most common real-world scenarios.</p>
+  </div>
+
+  <p class="subhead">Scenario 1 — asking for a slide deck</p>
+  <div class="prompt-compare">
+    <div class="pc-block pc-bad">
+      <div class="pc-header">What most people type</div>
+      <div class="pc-body"><em>Bad prompt:</em>
+Make me a PowerPoint about our new product.</div>
+      <div class="pc-result">Result: 5 generic slides with placeholder text about "innovation" and "customer focus." Unusable without a complete rewrite.</div>
+    </div>
+    <div class="pc-block pc-good">
+      <div class="pc-header">What actually works</div>
+      <div class="pc-body"><em>Good prompt:</em>
+Act as a senior product marketer. Create a 6-slide deck outline for a product launch. The product is a new expense tracking tool for finance teams in mid-sized UK companies.
+
+Audience: non-technical finance directors who care about compliance and time savings.
+
+Each slide needs: headline (max 8 words), 3 bullet points, suggested visual or stat.
+
+Tone: professional, confident, benefit-led.</div>
+      <div class="pc-result">Result: A structured outline with relevant, specific content — ready to build from.</div>
+    </div>
+  </div>
+
+  <p class="subhead">Scenario 2 — writing a difficult email</p>
+  <div class="prompt-compare">
+    <div class="pc-block pc-bad">
+      <div class="pc-header">What most people type</div>
+      <div class="pc-body"><em>Bad prompt:</em>
+Write an email to a client about the project delay.</div>
+      <div class="pc-result">Result: A formal apology template that could have been written for any company, any project, any client.</div>
+    </div>
+    <div class="pc-block pc-good">
+      <div class="pc-header">What actually works</div>
+      <div class="pc-body"><em>Good prompt:</em>
+Act as a senior account manager experienced with difficult client relationships.
+
+Write an email to our client, a risk-averse NHS procurement manager, explaining a 3-week delay. The delay is due to their internal IT team, not our error — frame this diplomatically without being defensive.
+
+Tone: calm, transparent, solution-focused.
+Length: under 200 words.
+Include: revised timeline, our next steps, and a specific ask for a call this week.</div>
+      <div class="pc-result">Result: A confident, diplomatic message that addresses the specific situation and drives a next action.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMMON PROBLEMS -->
+<div class="section" id="problems">
+  <div class="section-header">
+    <div class="step-badge badge-gold">?</div>
+    <h2>Common problems — what's happening and how to fix it</h2>
+  </div>
+  <div class="section-intro">
+    <p>These are the most frequently reported frustrations from people using AI for the first time. Each one has a root cause and a specific fix.</p>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"The output is too generic and bland — it sounds like a robot wrote it."</div>
+      <div class="why-wrong">Root cause: The AI had no context about your audience, company, or preferred style — so it defaulted to a neutral, safe voice.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Add to your prompt: "Avoid corporate buzzwords. Write as a knowledgeable human would — direct, clear, and specific. Here's a short example of the tone I want: [paste example]."</div>
+      <div class="why-right">Showing an example of your preferred writing style is the fastest, most reliable fix for generic output.</div>
+    </div>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"It keeps adding unnecessary caveats, disclaimers, and 'please note that...' warnings."</div>
+      <div class="why-wrong">Root cause: The AI adds hedges as a safety measure on topics that could be sensitive. It's being cautious — sometimes unhelpfully so.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Add: "Do not include disclaimers, caveats, or qualifications. I understand the limitations of AI — I need a direct, actionable response without hedging."</div>
+      <div class="why-right">Explicitly removing permission to hedge forces more direct output. You can also try: "Give me a confident, definitive version — I'll apply my own judgement."</div>
+    </div>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"The output gets worse the longer the conversation goes on."</div>
+      <div class="why-wrong">Root cause: Long conversations accumulate conflicting instructions. Research confirms reasoning quality degrades after around 3,000 tokens of context.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Start a fresh chat. Paste in your specification at the top of the new chat to restore context. Treat each major task as a new conversation, not an extension of an old one.</div>
+      <div class="why-right">Fresh chats produce significantly better outputs than heavily extended ones. Think of it like a whiteboard — a clean board beats one with 30 layers of erased notes.</div>
+    </div>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"It made up a statistic / study / fact that I later found was completely wrong."</div>
+      <div class="why-wrong">Root cause: Hallucination — the AI generated a plausible-sounding fact rather than admitting it didn't know. This happens to every LLM on every task type.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Add to your prompt: "If you are not certain about a statistic or fact, say 'I'm not certain — please verify this' rather than inventing one. Flag any claims I should check."</div>
+      <div class="why-right">This reduces hallucination and trains your habit of checking. Every number, date, name, and citation should be treated as unverified until confirmed.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- NEVER DO -->
+<div class="section" id="never-do">
+  <div class="section-header">
+    <div class="step-badge badge-red">✕</div>
+    <h2>The "never do" list — non-negotiables</h2>
+  </div>
+  <div class="section-intro">
+    <p>These aren't suggestions. They're the practices that have caused real organisations real damage — financial, legal, and reputational. <strong>Every item on this list comes from a documented incident.</strong></p>
+  </div>
+  <ul class="checklist">
+    <li><span class="x-icon">✕</span><span><strong>Never paste real client data, employee records, financial figures, or personal information</strong> into a public AI tool. It is not a private, secure environment.</span></li>
+    <li><span class="x-icon">✕</span><span><strong>Never use AI-generated legal citations, case references, or regulatory rules</strong> without independently verifying every single one. They are frequently fabricated.</span></li>
+    <li><span class="x-icon">✕</span><span><strong>Never allow AI to make or communicate a firm commitment</strong> on behalf of your organisation (pricing, policy, entitlements) without human review. What AI says can be legally binding.</span></li>
+    <li><span class="x-icon">✕</span><span><strong>Never send, file, publish, or present AI-generated content</strong> without reading every word of it yourself. Fluency is not accuracy.</span></li>
+    <li><span class="x-icon">✕</span><span><strong>Never assume a statistic, study, or named source is real</strong> just because the AI quoted it confidently. Verify every specific claim independently.</span></li>
+    <li><span class="x-icon">✕</span><span><strong>Never rely on AI for compliance, regulatory, medical, or legal guidance</strong> without expert human review.</span></li>
+    <li><span class="x-icon">✕</span><span><strong>Never keep building on a failing conversation.</strong> If output has drifted off course, start fresh with a clearer brief.</span></li>
+    <li><span class="x-icon">✕</span><span><strong>Never treat AI output as your work without adding your own expertise and judgement.</strong> Submitting AI output without review or contribution is professionally and ethically problematic.</span></li>
+  </ul>
+  <div class="callout-teal">
+    <div class="callout-label">The bigger picture</div>
+    <p>These rules exist not to make AI harder to use, but to make sure the efficiency gains don't come with hidden costs. The organisations that use AI most effectively are the ones who use it fast <em>and</em> check carefully. <strong>Two minutes of verification protects hours of credibility.</strong></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ -->
+<!-- PART 3 BAND -->
+<!-- ═══════════════════════════════════ -->
+<div class="chapter-band cb-purple" style="margin-top:3rem;">
+  <div class="chapter-icon">💻</div>
+  <div>
+    <h2>Part 3 — Building Software with AI</h2>
+    <p>A complete guide for non-developers and developers alike: workflows, dos, don'ts, and the traps that burn people</p>
+  </div>
+</div>
+
+<!-- SW MINDSET -->
+<div class="section" id="sw-mindset">
+  <div class="section-header">
+    <div class="step-badge badge-purple">🧠</div>
+    <h2>The mindset shift for software</h2>
+  </div>
+  <div class="card">
+    <p>Building software with AI is genuinely different to using AI for writing or analysis. The output — code — is either right or it isn't. A document that's "mostly right" can still be useful. Code that's "mostly right" may silently break, expose a security flaw, or work until it catastrophically doesn't.</p>
+    <p>AI is an <strong>extraordinary coding assistant</strong>. It can write functions in seconds, explain complex code in plain English, spot bugs you've been staring at for an hour, and convert pseudocode into working implementations. But it can also produce convincing code with subtle errors, invent APIs that don't exist, and confidently solve the wrong problem if your brief was ambiguous.</p>
+  </div>
+  <div class="callout-purple">
+    <div class="callout-label">The core principle</div>
+    <p>Think of AI as a fast, knowledgeable pair programmer who has read every Stack Overflow answer ever written — but hasn't worked on your specific codebase, doesn't know your architecture decisions, and occasionally hallucinates library names. You steer; it executes. You review; it drafts. Never the other way round.</p>
+  </div>
+  <div class="callout-row">
+    <div class="callout-card"><div class="callout-num">55%</div><div class="callout-label-sm">faster first implementations vs writing from scratch</div></div>
+    <div class="callout-card"><div class="callout-num">~15%</div><div class="callout-label-sm">of AI-generated code has subtle bugs on first pass</div></div>
+    <div class="callout-card"><div class="callout-num">3×</div><div class="callout-label-sm">more secure when you specify requirements up front</div></div>
+    <div class="callout-card"><div class="callout-num">1</div><div class="callout-label-sm">human who understands the code must own every line</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SW WORKFLOW -->
+<div class="section" id="sw-workflow">
+  <div class="section-header">
+    <div class="step-badge badge-purple">→</div>
+    <h2>A workflow that actually works</h2>
+  </div>
+  <div class="section-intro">
+    <p>The people who use AI most effectively for software don't just ask "write me a function and paste it in." They treat the AI as a collaborator at each stage of the process — specification, implementation, review, and iteration.</p>
+  </div>
+  <div class="workflow-steps">
+    <div class="workflow-step">
+      <div class="wf-num">1</div>
+      <div class="wf-body">
+        <h4>Write a clear spec before touching code</h4>
+        <p>Describe what you want to build in plain English: what it should do, what it shouldn't do, what it takes as input, what it returns, any constraints (language, framework, performance). The AI will match the quality of your specification. A vague brief produces vague code.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="wf-num">2</div>
+      <div class="wf-body">
+        <h4>Ask for the approach before the implementation</h4>
+        <p>"Before writing any code, describe the approach you'd take. What are the main steps? Are there any edge cases I should think about? Are there any libraries you'd suggest?" This catches misunderstandings before they become wrong code.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="wf-num">3</div>
+      <div class="wf-body">
+        <h4>Build one piece at a time</h4>
+        <p>Don't ask for an entire application in one prompt. Ask for one function, one module, one endpoint at a time. This gives you smaller pieces to review, test, and correct — and prevents early misunderstandings from cascading through the entire codebase.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="wf-num">4</div>
+      <div class="wf-body">
+        <h4>Ask it to explain the code it wrote</h4>
+        <p>"Walk me through this line by line. What does each section do? Are there any potential issues I should know about?" If you can't understand the explanation, don't use the code. You own everything you ship.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="wf-num">5</div>
+      <div class="wf-body">
+        <h4>Ask for tests before you ship</h4>
+        <p>"Write unit tests for this function, covering normal cases, edge cases, and failure cases." AI-generated tests aren't perfect but they surface assumptions in the code that you might not have noticed — and they make future refactoring much safer.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="wf-num">6</div>
+      <div class="wf-body">
+        <h4>Conduct a security pass on anything public-facing</h4>
+        <p>"Review this code for common security vulnerabilities — SQL injection, XSS, insecure authentication, exposed secrets, unsafe user input handling. Flag anything that needs attention." AI is good at spotting these patterns when explicitly asked.</p>
+      </div>
+    </div>
+    <div class="workflow-step">
+      <div class="wf-num">7</div>
+      <div class="wf-body">
+        <h4>Run it. Then iterate.</h4>
+        <p>Paste error messages directly back into the chat. "I ran this and got the following error: [paste error]. What's causing it and how do I fix it?" AI is excellent at diagnosing errors from stack traces and suggesting specific fixes.</p>
+      </div>
+    </div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-label">Keep context fresh in long coding sessions</div>
+    <p>For complex projects, paste a brief summary of your architecture and constraints at the start of each new session: language, framework, key patterns you're using, any important constraints. This prevents the AI from suggesting solutions that conflict with decisions you've already made.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SW PROMPTS -->
+<div class="section" id="sw-prompts">
+  <div class="section-header">
+    <div class="step-badge badge-purple">P</div>
+    <h2>Software prompt templates</h2>
+  </div>
+
+  <h3 class="subhead">Writing a new function</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Copy &amp; adapt this</div>
+    <div class="prompt-text">Language: [e.g. Python 3.11 / TypeScript / Go]
+Framework / context: [e.g. "Django REST API" / "React frontend" / "standalone script"]
+
+Write a function that [describe what it does in one clear sentence].
+
+Inputs: [describe each parameter, its type, and what it represents]
+Output: [describe what it returns and in what format]
+Edge cases to handle: [e.g. "empty list", "null values", "string exceeds 255 chars"]
+Constraints: [e.g. "no external libraries", "must be O(n)", "use async/await"]
+
+After writing the code, explain each section in plain English and flag anything I should test or be aware of.</div>
+  </div>
+
+  <h3 class="subhead">Debugging an error</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Copy &amp; adapt this</div>
+    <div class="prompt-text">I'm getting this error:
+
+[paste full error message / stack trace]
+
+Here is the relevant code:
+
+[paste the function or section causing the issue]
+
+Context: [one sentence — what the code is supposed to do, what input triggered the error]
+
+Explain what's causing this error and give me the corrected code. If there are multiple possible causes, list each one before recommending a fix.</div>
+  </div>
+
+  <h3 class="subhead">Code review and security check</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Copy &amp; adapt this</div>
+    <div class="prompt-text">Review the following code as a senior software engineer. Focus on:
+
+1. Correctness — does it do what it's supposed to do? Any logic errors?
+2. Security — SQL injection, XSS, unsafe input handling, exposed secrets, broken auth
+3. Performance — any obvious inefficiencies or bottlenecks?
+4. Readability — is it clear? What would you name differently?
+5. Edge cases — what inputs might break this?
+
+[paste code here]
+
+Context: this is [e.g. "a user authentication endpoint" / "a data processing script" / "a React form component"]. It will be [e.g. "publicly accessible" / "internal only"].</div>
+  </div>
+
+  <h3 class="subhead">Refactoring existing code</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Copy &amp; adapt this</div>
+    <div class="prompt-text">Refactor the following code. Goals:
+- [e.g. "make it more readable"]
+- [e.g. "reduce duplication"]
+- [e.g. "improve performance on large inputs"]
+- [e.g. "convert from callbacks to async/await"]
+
+Constraints: [e.g. "do not change the public API", "keep it in the same file", "don't add dependencies"]
+
+[paste code here]
+
+Before changing anything, tell me what the main issues are and what your approach will be. Then provide the refactored version with a summary of what changed.</div>
+  </div>
+
+  <h3 class="subhead">Writing tests</h3>
+  <div class="prompt-block">
+    <div class="prompt-label">Copy &amp; adapt this</div>
+    <div class="prompt-text">Write comprehensive tests for the following function using [e.g. pytest / Jest / Go's testing package].
+
+Cover:
+1. Normal / happy path cases
+2. Edge cases (empty inputs, boundary values, large inputs)
+3. Error and failure cases (invalid types, null values, expected exceptions)
+
+[paste function here]
+
+After writing the tests, list any scenarios you weren't able to test programmatically that I should check manually.</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SW DOS AND DONTS -->
+<div class="section" id="sw-dodont">
+  <div class="section-header">
+    <div class="step-badge badge-purple">✓✕</div>
+    <h2>Building software with AI — dos and don'ts</h2>
+  </div>
+
+  <div class="sw-do-dont">
+    <div class="sw-do">
+      <div class="sw-head">✓ Do this</div>
+      <p><strong>Specify language, version, and framework upfront.</strong> "Python 3.11, FastAPI" produces better code than "Python".</p>
+      <p><strong>Describe the problem, not just the solution.</strong> "I need to handle rate limiting on a public API endpoint" lets AI suggest better patterns than "write a decorator that limits to 100 requests".</p>
+      <p><strong>Always read the code before running it.</strong> Understand every section. If you can't explain what it does, don't use it.</p>
+      <p><strong>Test AI-generated code before committing.</strong> Even correct-looking code may behave differently at scale or with edge-case inputs.</p>
+      <p><strong>Ask it to explain its choices.</strong> "Why did you use X here instead of Y?" surfaces decisions you might want to override.</p>
+      <p><strong>Use it for documentation.</strong> "Write docstrings for this class" and "explain this code as if for a new developer" are extremely effective uses.</p>
+      <p><strong>Ask for multiple approaches.</strong> "Give me two ways to solve this with different tradeoffs" often surfaces a better solution than the first one offered.</p>
+    </div>
+    <div class="sw-dont">
+      <div class="sw-head">✕ Don't do this</div>
+      <p><strong>Don't paste production secrets, API keys, or credentials</strong> into any AI prompt. Ever. Strip everything before pasting.</p>
+      <p><strong>Don't ship code you don't understand.</strong> "It worked when I tested it" is not good enough. You own what you deploy.</p>
+      <p><strong>Don't build an entire system in one prompt.</strong> "Build me an e-commerce platform" produces something that looks impressive and is structurally broken. Build it piece by piece.</p>
+      <p><strong>Don't assume library or API names are real.</strong> AI will confidently reference functions, packages, and endpoints that don't exist. Check every import, every library version, every API call.</p>
+      <p><strong>Don't ignore security considerations for public-facing code.</strong> Always run an explicit security review prompt before deploying anything that handles user input or data.</p>
+      <p><strong>Don't use AI-generated code in safety-critical systems without expert review.</strong> Medical, financial, infrastructure, authentication — human experts must review these.</p>
+      <p><strong>Don't keep a broken conversation going.</strong> If the AI is going in circles or fixing one bug while introducing another, start fresh with a cleaner spec.</p>
+    </div>
+  </div>
+
+  <div class="callout-purple">
+    <div class="callout-label">The ownership principle</div>
+    <p>Every line of code you ship is your responsibility — regardless of who or what wrote it. "The AI wrote it" is not a defence for a security breach, a data leak, or a production outage. AI accelerates your work; it doesn't transfer your accountability.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SW PROBLEMS -->
+<div class="section" id="sw-problems">
+  <div class="section-header">
+    <div class="step-badge badge-gold">?</div>
+    <h2>When software AI goes wrong — and how to fix it</h2>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"It keeps changing the code in ways that break other things."</div>
+      <div class="why-wrong">Root cause: The AI doesn't have full visibility of your codebase. It fixes the error it can see while inadvertently breaking something it can't see.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Paste in all the relevant related code, not just the broken section. Add: "Here are the other functions that interact with this. Make sure your changes don't break these interfaces." Then ask it to list all changes it made and why.</div>
+      <div class="why-right">The more context you give, the fewer side effects. Also: commit your code before each AI-assisted session so you can easily roll back.</div>
+    </div>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"It referenced a function/library that doesn't exist."</div>
+      <div class="why-wrong">Root cause: AI hallucinates API methods and library names — especially for niche libraries, older versions, or recently updated packages. This is extremely common.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Add to your prompt: "Only use functions and methods that actually exist in [library] version [X]. If you're not certain a method exists, say so and suggest I verify it." Before running the code, check every import and every library method call against the official documentation.</div>
+      <div class="why-right">Always verify library versions and API signatures against official docs. Don't assume — check.</div>
+    </div>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"The code works but it's a complete mess — I can't maintain it."</div>
+      <div class="why-wrong">Root cause: AI optimises for making the code work, not for making it readable or maintainable. Without explicit instructions on code quality, it will cut corners.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Add to your prompt: "This code will be maintained by a team. Prioritise readability: use descriptive variable names, add comments for non-obvious logic, keep functions short and single-purpose, and follow [your style guide / PEP 8 / Google style guide]."</div>
+      <div class="why-right">Or: ask it to refactor the working code as a second step, separate from the writing step. "Now refactor this to be more readable — don't change the behaviour."</div>
+    </div>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"It generated working code but I have no idea how it works."</div>
+      <div class="why-wrong">Root cause: You asked for a result without asking for an explanation. AI will give you exactly what you asked for — if you didn't ask for understanding, it won't give it.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Follow up: "Walk me through this code section by section. For each part, explain: what it's doing, why you chose this approach over alternatives, and any assumptions or limitations I should know about."</div>
+      <div class="why-right">Understanding isn't optional. If you can't debug it when it breaks (and it will break), you have a problem. Always ask for the explanation, especially for complex implementations.</div>
+    </div>
+  </div>
+
+  <div class="prob-sol">
+    <div class="prob-part">
+      <div class="part-label">The problem</div>
+      <div class="part-quote">"The AI keeps going in circles — fixing one bug and creating another."</div>
+      <div class="why-wrong">Root cause: The conversation has accumulated too much conflicting context. Earlier mistakes and corrections have muddied the water to the point where the AI is wrestling with its own previous suggestions.</div>
+    </div>
+    <div class="sol-part">
+      <div class="part-label">The fix</div>
+      <div class="part-quote">Stop. Start a fresh chat. Paste only: (1) a clean description of the goal, (2) the most recent version of the code, (3) the specific error. Don't summarise the conversation — a fresh start genuinely produces better outcomes than extended debugging chains.</div>
+      <div class="why-right">Recognise the spiral early: if you've made the same correction more than twice, start fresh. It's faster than continuing.</div>
+    </div>
+  </div>
+
+  <div class="callout-red">
+    <div class="callout-label">Security reminder for developers</div>
+    <p>AI-generated code is especially prone to common security issues when the original prompt didn't mention security. <strong>Always run an explicit security review on any code that handles user input, authentication, sessions, file uploads, or external API calls.</strong> The code review prompt template in the previous section is designed for exactly this.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUICK REF -->
+<div class="section" id="quick-ref">
+  <div class="section-header">
+    <div class="step-badge badge-teal">★</div>
+    <h2>Quick reference — prompt starters that work</h2>
+  </div>
+  <div class="card">
+    <p>These openers reliably improve output quality across all task types. Mix and match with your actual request.</p>
+  </div>
+  <table class="ref-table">
+    <thead><tr><th>What you want</th><th>How to open your prompt</th></tr></thead>
+    <tbody>
+      <tr><td>Expert output</td><td>"Act as a senior [role — e.g. marketing strategist, software engineer, HR manager]…"</td></tr>
+      <tr><td>Structured thinking first</td><td>"Before writing anything, ask me questions to clarify what I need…"</td></tr>
+      <tr><td>Plain English</td><td>"Explain this as if I've never worked in this industry…"</td></tr>
+      <tr><td>Multiple options</td><td>"Give me 3 different versions / approaches — explain the tradeoffs of each…"</td></tr>
+      <tr><td>Criticism / review</td><td>"Review the following and tell me what's weak, what's missing, and what to improve…"</td></tr>
+      <tr><td>Step-by-step plan</td><td>"Create a step-by-step plan for [goal]. Format as numbered steps with brief explanations…"</td></tr>
+      <tr><td>Better reasoning</td><td>"Think through this step by step before giving me your answer…"</td></tr>
+      <tr><td>Code with context</td><td>"Language: [X]. Framework: [Y]. Before writing code, describe your approach and flag edge cases…"</td></tr>
+      <tr><td>Security review</td><td>"Review this code for common security vulnerabilities. Flag anything that needs attention before it goes to production…"</td></tr>
+      <tr><td>Honest uncertainty</td><td>"If you're not certain about something, say so rather than guessing. Flag any claims I should verify…"</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<!-- FINAL CHECKLIST -->
+<div class="section" id="checklist">
+  <div class="section-header">
+    <div class="step-badge badge-accent">✓</div>
+    <h2>Before you send — the 60-second checklist</h2>
+  </div>
+  <ul class="checklist">
+    <li><span class="check-icon"></span><span><strong>Is the prompt specific?</strong> Does it say who, what format, what tone, what audience, what constraints?</span></li>
+    <li><span class="check-icon"></span><span><strong>One task at a time?</strong> If you're asking for three things, split into three messages.</span></li>
+    <li><span class="check-icon"></span><span><strong>Context provided?</strong> Does the AI have enough background to do this well?</span></li>
+    <li><span class="check-icon"></span><span><strong>No sensitive data?</strong> Real names, financials, personal data, credentials, and restricted info removed.</span></li>
+    <li><span class="check-icon"></span><span><strong>Have you read the output?</strong> Every word, before it goes anywhere.</span></li>
+    <li><span class="check-icon"></span><span><strong>Have you added your own judgement?</strong> Your context, your expertise, your sign-off.</span></li>
+    <li><span class="check-icon"></span><span><strong>For code: do you understand it?</strong> Can you explain what it does, how it works, and what could break it?</span></li>
+    <li><span class="check-icon"></span><span><strong>For code: have you tested it?</strong> Edge cases, failure modes, and (for public-facing code) a security review?</span></li>
+  </ul>
+</div>
+
+</div><!-- /.main-content -->
+</div><!-- /.page-wrap -->
+
+<footer>
+  <strong>AI at Work — The Complete Playbook</strong>
+  <div class="footer-parts">
+    <span class="footer-tag">Part 1: The Foundations</span>
+    <span class="footer-tag">Part 2: Rules, Reality &amp; Examples</span>
+    <span class="footer-tag">Part 3: Building Software with AI</span>
+  </div>
+  <p style="margin-top:0.75rem;">For internal use. Always follow your organisation's AI usage policy. All AI outputs require human review before use.</p>
+</footer>
+
+<script>
+const sections = [
+  'what-is-llm','right-tool','good-prompt','small-steps','common-tasks','review','fixing',
+  'golden-rules','risk-levels','failures','successes','prompt-anatomy','bad-vs-good','problems','never-do',
+  'sw-mindset','sw-workflow','sw-prompts','sw-dodont','sw-problems','quick-ref','checklist'
+];
+const navLinks = document.querySelectorAll('.index-nav a[href^="#"]');
+function onScroll() {
+  let current = '';
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 130) current = id;
+  }
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>
